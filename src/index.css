@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 字体定义 */
+:root {
+	--font-playfair: "Playfair Display", serif;
+	--font-montserrat: "Montserrat", sans-serif;
+	--font-dancing: "Dancing Script", cursive;
+}
+
+/* 基础样式 */
+body {
+	margin: 0;
+	font-family: var(--font-montserrat);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	overflow: hidden;
+}
+
+#root {
+	width: 100vw;
+	height: 100vh;
+	position: relative;
+}
+
+/* 圣诞节主题背景 */
+.christmas-bg {
+	background: linear-gradient(
+		135deg,
+		#0f1419 0%,
+		#1a2332 25%,
+		#2d4a3e 50%,
+		#1a3a2e 75%,
+		#0f1419 100%
+	);
+	position: relative;
+}
+
+.christmas-bg::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-image: radial-gradient(
+			circle at 20% 20%,
+			rgba(255, 0, 0, 0.1) 0%,
+			transparent 50%
+		),
+		radial-gradient(circle at 80% 80%, rgba(0, 255, 0, 0.1) 0%, transparent 50%),
+		radial-gradient(
+			circle at 40% 60%,
+			rgba(255, 255, 255, 0.05) 0%,
+			transparent 50%
+		);
+	pointer-events: none;
+}
+
+/* 雪花动画 */
+@keyframes snowfall {
+	0% {
+		transform: translateY(-10px) rotate(0deg);
+	}
+	100% {
+		transform: translateY(100vh) rotate(360deg);
+	}
+}
+
+.snowflake {
+	position: absolute;
+	top: -10px;
+	color: white;
+	font-size: 14px;
+	animation: snowfall linear infinite;
+	pointer-events: none;
+	text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+/* 拍立得照片样式 - 圣诞节主题 */
+.polaroid-container {
+	background: linear-gradient(145deg, #f8f8f8, #e8e8e8);
+	border-radius: 12px;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4),
+		inset 0 1px 0 rgba(255, 255, 255, 0.8);
+	padding: 16px;
+	position: relative;
+	border: 2px solid #d4af37;
+}
+
+.polaroid-container::before {
+	content: "";
+	position: absolute;
+	top: -2px;
+	left: -2px;
+	right: -2px;
+	bottom: -2px;
+	background: linear-gradient(45deg, #d4af37, #ffd700, #d4af37);
+	border-radius: 12px;
+	z-index: -1;
+}
+
+.polaroid-image {
+	border-radius: 6px;
+	object-fit: cover;
+	background: #f0f0f0;
+	border: 1px solid #ddd;
+}
+
+.polaroid-caption {
+	text-align: center;
+	font-family: var(--font-playfair);
+	font-size: 16px;
+	color: #2c3e50;
+	margin-top: 12px;
+	font-style: italic;
+	font-weight: 600;
+	text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* 相机样式 - 圣诞节主题 */
+.retro-camera {
+	background: linear-gradient(145deg, #8b2635, #a72a3a);
+	border-radius: 24px;
+	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4),
+		inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 20px rgba(139, 38, 53, 0.3);
+	border: 3px solid #6b1e2a;
+	position: relative;
+}
+
+.retro-camera::before {
+	content: "";
+	position: absolute;
+	top: -4px;
+	left: -4px;
+	right: -4px;
+	bottom: -4px;
+	background: linear-gradient(45deg, #d4af37, #ffd700, #d4af37);
+	border-radius: 24px;
+	z-index: -1;
+}
+
+.camera-lens {
+	background: radial-gradient(circle, #8b2635 40%, #a72a3a 70%, #6b1e2a 100%);
+	border-radius: 50%;
+	box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 0, 0, 0.4);
+	border: 3px solid #d4af37;
+}
+
+.camera-flash {
+	background: radial-gradient(circle, #ffffff 0%, #f1f2f6 100%);
+	border-radius: 50%;
+	box-shadow: 0 0 20px rgba(255, 255, 255, 0.9),
+		inset 0 0 10px rgba(0, 0, 0, 0.1);
+	border: 1px solid #d4af37;
+}
+
+/* 拍摄按钮样式 */
+.capture-button {
+	background: linear-gradient(145deg, #d4af37, #b8941f);
+	border-radius: 50%;
+	box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3),
+		inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 0 20px rgba(212, 175, 55, 0.4);
+	transition: all 0.2s ease;
+	border: 2px solid #b8941f;
+}
+
+.capture-button:hover {
+	transform: scale(1.05);
+	box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4),
+		inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 0 30px rgba(212, 175, 55, 0.6);
+}
+
+.capture-button:active {
+	transform: scale(0.95);
+}
+
+/* 显影效果 */
+.developing-overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: linear-gradient(
+		135deg,
+		rgba(139, 38, 53, 0.9),
+		rgba(107, 30, 42, 0.9)
+	);
+	color: white;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-family: var(--font-playfair);
+	font-size: 20px;
+	font-weight: 600;
+	border-radius: 6px;
+	z-index: 10;
+	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* 标题样式 */
+.christmas-title {
+	font-family: var(--font-dancing);
+	font-weight: 700;
+	background: linear-gradient(45deg, #d4af37, #ffd700, #d4af37);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+	font-size: 3rem;
+}
+
+.christmas-subtitle {
+	font-family: var(--font-montserrat);
+	font-weight: 300;
+	color: #f8f8f8;
+	font-size: 1.125rem;
+	text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* 提示文本样式 */
+.christmas-hint {
+	font-family: var(--font-playfair);
+	font-style: italic;
+	color: #f8f8f8;
+	font-size: 1.25rem;
+	text-align: center;
+	background: rgba(139, 38, 53, 0.8);
+	padding: 1rem 2rem;
+	border-radius: 12px;
+	border: 2px solid #d4af37;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* 状态文本样式 */
+.christmas-status {
+	font-family: var(--font-playfair);
+	font-weight: 600;
+	color: #f8f8f8;
+	background: rgba(139, 38, 53, 0.9);
+	padding: 0.75rem 1.5rem;
+	border-radius: 8px;
+	border: 1px solid #d4af37;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+	text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* 错误提示样式 */
+.error-message {
+	font-family: var(--font-montserrat);
+	color: #721c24;
+	background: #f8d7da;
+	border: 1px solid #f5c6cb;
+	border-radius: 8px;
+	padding: 1rem;
+	text-align: center;
+}
+
+/* 日期样式 */
+.photo-date {
+	font-family: var(--font-montserrat);
+	font-size: 0.75rem;
+	color: #6c757d;
+	text-align: center;
+	margin-top: 0.25rem;
+	font-weight: 400;
+}
